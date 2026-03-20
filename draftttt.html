@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Barsha ❤️</title>
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Canvas for stars */
+canvas { position: absolute; top: 0; left: 0; }
+
+/* Center Text */
+#text {
+    position: absolute;
+    width: 100%;
+    top: 35%;
+    font-size: 4em;
+    color: #ff4d6d;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 2;
+}
+
+/* Book Button */
+#openBookBtn {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    font-size: 1.2em;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    display: none;
+    z-index: 3;
+}
+
+/* Book */
+#book {
+    position: fixed;
+    width: 300px;
+    height: 400px;
+    background: #fff;
+    color: black;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    transition: transform 0.5s ease;
+    z-index: 5;
+}
+#book.open { transform: translate(-50%, -50%) scale(1); }
+#book h2 { margin-top: 0; }
+#closeBook { position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 1.2em; }
+
+/* Cake - moved to bottom-right */
+#cake {
+    position: absolute;
+    bottom: 10%;
+    right: 10%;
+    width: 120px;
+    z-index: 2;
+}
+.cake-body {
+    width: 120px;
+    height: 60px;
+    background: #ffb347;
+    border-radius: 12px 12px 5px 5px;
+    position: relative;
+}
+.cake-frosting {
+    width: 120px;
+    height: 15px;
+    background: #fff;
+    border-radius: 8px 8px 0 0;
+    position: absolute;
+    top: -15px;
+    left: 0;
+}
+.candle {
+    width: 8px;
+    height: 25px;
+    background: #ff4d6d;
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+.flame {
+    width: 8px;
+    height: 12px;
+    background: radial-gradient(circle, #ffeb3b 0%, #ff5722 70%);
+    border-radius: 50%;
+    position: absolute;
+    top: -12px;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div id="text"></div>
+
+<!-- Cake -->
+<div id="cake">
+    <div class="cake-body"></div>
+    <div class="cake-frosting"></div>
+    <div class="candle">
+        <div class="flame" id="flame"></div>
+    </div>
+</div>
+
+<button id="openBookBtn">Open Message 💌</button>
+
+<div id="book">
+    <div id="closeBook">❌</div>
+    <h2>For You ❤️</h2>
+    <p>
+        Wishing you endless happiness, success, and love in your life.  
+        May all your dreams come true and your smile never fade.  
+        Stay amazing always. 💖  
+    </p>
+</div>
+
+<script>
+// ================= STARS =================
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const starCount = 150;
+const stars = [];
+for (let i = 0; i < starCount; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.5,
+        alpha: Math.random()
+    });
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let s of stars) {
+        ctx.globalAlpha = s.alpha;
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+        s.alpha += (Math.random() - 0.5) * 0.02;
+        if (s.alpha < 0) s.alpha = 0;
+        if (s.alpha > 1) s.alpha = 1;
+    }
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ================= TEXT =================
+const textEl = document.getElementById("text");
+function showText(content, duration) {
+    return new Promise(resolve => {
+        textEl.innerHTML = content;
+        textEl.style.opacity = 1;
+        setTimeout(() => {
+            textEl.style.opacity = 0;
+            setTimeout(resolve, 300);
+        }, duration);
+    });
+}
+
+// ================= SEQUENCE =================
+async function startSequence() {
+    // Light up candle
+    const flame = document.getElementById("flame");
+    setTimeout(() => { flame.style.opacity = 1; }, 1000);
+
+    // Small delay then show final greeting
+    await new Promise(r => setTimeout(r, 1000));
+    await showText("HAPPY", 2000);
+    await showText("BIRTHDAY", 2000);
+
+    // Show book button
+    document.getElementById("openBookBtn").style.display = "block";
+}
+
+// Start animation
+startSequence();
+
+// ================= BOOK =================
+const book = document.getElementById("book");
+const btn = document.getElementById("openBookBtn");
+const close = document.getElementById("closeBook");
+btn.onclick = () => book.classList.add("open");
+close.onclick = () => book.classList.remove("open");
+
+// ================= RESPONSIVE =================
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
